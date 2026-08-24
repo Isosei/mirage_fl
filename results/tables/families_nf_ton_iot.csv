@@ -1,0 +1,6 @@
+domain,family,label,n
+NF-ToN-IoT,backdoor,1,591
+NF-ToN-IoT,benign,0,44922
+NF-ToN-IoT,dos,1,567
+NF-ToN-IoT,ransomware,1,33
+NF-ToN-IoT,scanning,1,9589

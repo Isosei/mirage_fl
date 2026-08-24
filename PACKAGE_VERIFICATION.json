@@ -1,0 +1,248 @@
+{
+  "overall_pass": true,
+  "checks": {
+    "raw_data_sha256": {
+      "pass": true,
+      "detail": [
+        "NF-BoT-IoT-DDoS.csv: OK",
+        "NF-BoT-IoT-DoS.csv: OK",
+        "NF-BoT-IoT-Recon.csv: OK",
+        "NF-ToN-IoT-DoS.csv: OK",
+        "NF-ToN-IoT-Malware.csv: OK",
+        "NF-ToN-IoT-Scan.csv: OK",
+        "UNSW_NB15_testing-set.csv: OK",
+        "UNSW_NB15_training-set.csv: OK",
+        "mirai_test-flow.csv: OK",
+        "mirai_training-flow.csv: OK"
+      ]
+    },
+    "headline_run_count": {
+      "pass": true,
+      "detail": {
+        "rows": 360,
+        "files": [
+          "headline_mirai_flow_runs.csv",
+          "headline_nf_bot_iot_runs.csv",
+          "headline_nf_ton_iot_runs.csv",
+          "headline_unsw_nb15_runs.csv"
+        ]
+      }
+    },
+    "headline_finite_metrics": {
+      "pass": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    "headline_no_execution_errors": {
+      "pass": true,
+      "detail": {
+        "errors": 0
+      }
+    },
+    "ablation_run_count": {
+      "pass": true,
+      "detail": {
+        "rows": 200,
+        "files": [
+          "ablation_mirai_flow_runs.csv",
+          "ablation_nf_bot_iot_runs.csv",
+          "ablation_nf_ton_iot_runs.csv",
+          "ablation_unsw_nb15_runs.csv"
+        ]
+      }
+    },
+    "ablation_finite_metrics": {
+      "pass": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    "ablation_no_execution_errors": {
+      "pass": true,
+      "detail": {
+        "errors": 0
+      }
+    },
+    "fraction_run_count": {
+      "pass": true,
+      "detail": {
+        "rows": 240,
+        "files": [
+          "fraction_mirai_flow_runs.csv",
+          "fraction_nf_bot_iot_runs.csv",
+          "fraction_nf_ton_iot_runs.csv",
+          "fraction_unsw_nb15_runs.csv"
+        ]
+      }
+    },
+    "fraction_finite_metrics": {
+      "pass": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    "fraction_no_execution_errors": {
+      "pass": true,
+      "detail": {
+        "errors": 0
+      }
+    },
+    "cross_run_count": {
+      "pass": true,
+      "detail": {
+        "rows": 100,
+        "files": [
+          "cross_mirai_flow_runs.csv",
+          "cross_nf_bot_iot_runs.csv",
+          "cross_nf_ton_iot_runs.csv",
+          "cross_unsw_nb15_runs.csv"
+        ]
+      }
+    },
+    "cross_finite_metrics": {
+      "pass": true,
+      "detail": {
+        "missing": 0
+      }
+    },
+    "cross_no_execution_errors": {
+      "pass": true,
+      "detail": {
+        "errors": 0
+      }
+    },
+    "headline_20_clients_documented": {
+      "pass": true,
+      "detail": 20
+    },
+    "headline_10_seeds": {
+      "pass": true,
+      "detail": [
+        2026,
+        2027,
+        2028,
+        2029,
+        2030,
+        2031,
+        2032,
+        2033,
+        2034,
+        2035
+      ]
+    },
+    "headline_4_domains": {
+      "pass": true,
+      "detail": [
+        "Mirai-Flow",
+        "NF-BoT-IoT",
+        "NF-ToN-IoT",
+        "UNSW-NB15"
+      ]
+    },
+    "headline_9_methods": {
+      "pass": true,
+      "detail": [
+        "FLTrust",
+        "FedAT",
+        "FedAvg",
+        "FedProx",
+        "GeoMedian",
+        "Krum",
+        "MIRAGE-FL",
+        "SDEA",
+        "TrimmedMean"
+      ]
+    },
+    "no_legacy_method_label": {
+      "pass": true,
+      "detail": []
+    },
+    "pdf_only_analysis_figures": {
+      "pass": true,
+      "detail": {
+        "pdf_count": 11,
+        "non_pdf": []
+      }
+    },
+    "paper_more_than_14_pages": {
+      "pass": true,
+      "detail": 16
+    },
+    "paper_double_column_source": {
+      "pass": true,
+      "detail": "IEEEtran journal"
+    },
+    "bibliography_over_29_entries": {
+      "pass": true,
+      "detail": 51
+    },
+    "bibliography_over_29_entries_2022_2026": {
+      "pass": true,
+      "detail": {
+        "recent": 45,
+        "years_parsed": 51
+      }
+    },
+    "packet_bytes_preserved_in_format_test": {
+      "pass": true,
+      "detail": {
+        "packets": 24,
+        "same_packet_bytes": true,
+        "duration_before_s": 0.2990000247955322,
+        "duration_after_s": 0.5232501029968262,
+        "duration_ratio": 1.7500001993466214,
+        "input_sha256": "4d3a0666e4521e50dc0987b3a75887bee77942c3ff840a5bb49aa1530b1a6f4e",
+        "output_sha256": "965568ee6fd2cd2971d44f82d1f5ed3be0a86e949658761037258fb671352f52",
+        "note": "Software-format validation only; this small test capture is not an experimental dataset. Packet bytes are unchanged; only PCAP record timestamps are dilated."
+      }
+    },
+    "packet_timing_ratio_test": {
+      "pass": true,
+      "detail": 1.7500001993466214
+    },
+    "processed_tables_present": {
+      "pass": true,
+      "detail": [
+        "mirai_flow_test.csv",
+        "mirai_flow_train.csv",
+        "nf_bot_iot_test.csv",
+        "nf_bot_iot_train.csv",
+        "nf_ton_iot_test.csv",
+        "nf_ton_iot_train.csv",
+        "unsw_nb15_test.csv",
+        "unsw_nb15_train.csv"
+      ]
+    },
+    "source_files_present": {
+      "pass": true,
+      "detail": []
+    },
+    "run_all_ipynb_present": {
+      "pass": true,
+      "detail": null
+    },
+    "run_all_shell_present": {
+      "pass": true,
+      "detail": null
+    },
+    "requested_prose_terms_absent": {
+      "pass": true,
+      "detail": []
+    },
+    "mirage_highest_four_domain_mean": {
+      "pass": true,
+      "detail": {
+        "MIRAGE-FL": 0.825067875479613,
+        "GeoMedian": 0.8159144473587601,
+        "TrimmedMean": 0.8156502762824405,
+        "FLTrust": 0.8056885266525649,
+        "Krum": 0.7975574881271699,
+        "SDEA": 0.5846606435834042,
+        "FedAT": 0.521215933703697,
+        "FedProx": 0.5209442019420937,
+        "FedAvg": 0.5207980838185151
+      }
+    }
+  }
+}

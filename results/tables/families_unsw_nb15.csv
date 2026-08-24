@@ -1,0 +1,11 @@
+domain,family,label,n
+UNSW-NB15,analysis,1,2677
+UNSW-NB15,backdoor,1,2329
+UNSW-NB15,benign,0,93000
+UNSW-NB15,dos,1,16353
+UNSW-NB15,exploits,1,44525
+UNSW-NB15,fuzzers,1,24246
+UNSW-NB15,generic,1,58871
+UNSW-NB15,reconnaissance,1,13987
+UNSW-NB15,shellcode,1,1511
+UNSW-NB15,worms,1,174

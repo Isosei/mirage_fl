@@ -1,0 +1,5 @@
+domain,family,label,n
+NF-BoT-IoT,benign,0,3092
+NF-BoT-IoT,ddos,1,20679
+NF-BoT-IoT,dos,1,20550
+NF-BoT-IoT,reconnaissance,1,15679
