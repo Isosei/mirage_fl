@@ -1,106 +1,43 @@
-# MIRAGE-FL research release
+# Panel-scored aggregation for federated intrusion detection under poisoning
 
-**Paper:** *MIRAGE-FL: Counterfactual Minimax Federated Intrusion Detection Under Packet-Timing Evasion and Adaptive Poisoning*
+Code and run records for the article "Does a labelled server panel help? An evaluation of panel-scored aggregation for federated intrusion detection under poisoning".
 
-This directory contains the retained real traffic tables, preprocessing and federated-learning source, completed experiment outputs, statistical analyses, vector-PDF figures, LaTeX paper, bibliography, and a Jupyter run entry point used for the study.
+One server process and twenty client processes exchange model updates over TCP. Every client reads only its own shard, compromised clients compute their attacks from records they hold, and the server is never told how many clients are compromised. Ten aggregation rules are compared with a detector trained on the server panel alone and with a centrally pooled detector.
 
-## What was implemented
+## Layout
 
-MIRAGE-FL combines two mechanisms:
+- `panelfl/data.py` loads a corpus, draws the capped sample of a run and splits it into panel slots and client shards.
+- `panelfl/model.py` holds the detector, the timing views, adversarial local training and scoring.
+- `panelfl/rules.py` holds FedAvg, Krum, the trimmed mean, the geometric median, FLTrust, LFR, Zeno, FedVal, the score average and minimax aggregation.
+- `panelfl/attacks.py` holds the ascent attack and the targeted relabelling attack.
+- `panelfl/federation.py` holds the TCP server and client processes.
+- `run_experiments.py` runs the grid and appends one JSON line per run to `results/runs.jsonl`.
+- `analysis.py` and `make_paper_assets.py` rebuild every table and figure of the article from that file.
+- `tests/` holds the unit tests.
+- `data/` holds the processed corpora, eight columns per record.
+- `prepare_data.py` rebuilds `data/*.csv` from the original downloads, whose SHA-256 digests are in `data/RAW_SHA256SUMS.txt`. The six NetFlow CSVs in Git use LF line endings. The original digests use CRLF for those files. To verify the checked-in copies, run `(cd data/raw && sha256sum -c SHA256SUMS.txt)`.
+- `data_checks.py` reports duplicate feature vectors and duration artefacts of the corpora.
+- `results/` holds the 1,710 run records, the CSV tables, the figures and the LaTeX tables.
 
-1. **Packet-Timing Adversarial Training (PTAT).** Packet bytes, packet counts, directions, and protocol fields are unchanged. Packet timestamps are dilated, which analytically scales flow duration and inverse-scales packet/byte rates. The evaluation chooses the worst factor for each malicious flow from `{0.5, 0.7, 1.4, 2.0}`.
-2. **Counterfactual Minimax Security Aggregation (CMSA).** Every received client update is clipped, applied counterfactually to the current global state, evaluated on labeled clean and timing-evasive security strata, and assigned a capped aggregation weight by a linear minimax program over the worst observed stratum.
+## Reproducing the results
 
-The primary federation contains 20 clients. Four clients are compromised in the 20% setting. The attacker blends its normal local update with a parameter-space ascent direction that targets the server security loss. The headline comparison uses 10 matched seeds (2026-2035).
-
-## Top-venue parent models and limitation used
-
-The dated literature check is in `paper/novelty_audit.md`. The selected parents are:
-
-- **SDEA, ICML 2024:** server prediction entropy on random public data for Byzantine-robust heterogeneous FL. MIRAGE-FL changes the server objective from confidence/sharpness to the labeled worst security consequence of each update.
-- **DiffuPac, NeurIPS 2024:** practical packet-level adversarial generation for NIDS. It motivates executable network perturbations, but does not address poisoned federated aggregation.
-- **FedRo analysis, ICML 2024:** shows that local steps and client subsampling affect Byzantine-robust FL. MIRAGE-FL adds inference-time evasion risk directly to the aggregation objective.
-
-The search does not establish absolute or future novelty; it establishes a dated comparison against the indexed literature checked through 15 August 2026.
-
-## Real data included
-
-The learning experiments use only retained rows from:
-
-- UNSW-NB15
-- NF-BoT-IoT
-- NF-ToN-IoT
-- Mirai flow traffic
-
-`data/raw/` contains every CSV used to reconstruct the processed tables. `data/raw/SHA256SUMS.txt` verifies the exact retained files. `data/SOURCES.md` records source and redistribution notes. No generated training or test samples are used. The small PCAP files under `packet_validation/` are **only a software-format test** for byte-preserving timestamp dilation; they are not counted as experimental traffic data.
-
-## Completed experiment matrix
-
-The retained results contain:
-
-- 360 headline endpoints = 4 domains x 9 methods x 10 seeds
-- 200 component-removal endpoints = 4 domains x 5 configurations x 10 seeds
-- 240 compromise-fraction endpoints = 4 domains x 5 fractions x 4 methods x 3 seeds
-- 100 leave-one-domain-out endpoints = 4 held-out domains x 5 methods x 5 seeds
-- client weights, family-level results, and per-round trajectories for each corresponding run
-- a three-repeat CPU timing study
-
-No failed run is imputed into the summaries.
-
-## Main measured result
-
-At 20% compromised clients, the four-domain mean robust balanced accuracy is:
-
-| Method | Mean robust BAcc |
-|---|---:|
-| MIRAGE-FL | 0.8251 |
-| Geometric median | 0.8159 |
-| Trimmed mean | 0.8157 |
-| FLTrust | 0.8057 |
-| Krum | 0.7976 |
-| SDEA-inspired entropy comparator | 0.5847 |
-| Fed-AT | 0.5212 |
-| FedProx | 0.5209 |
-| FedAvg | 0.5208 |
-
-The result is not presented as universal dominance. Geometric median is marginally higher on two individual domains, FLTrust is stronger at the 40% compromise endpoint, and leave-one-domain-out transfer is mixed. The paper retains those boundary cases.
-
-## Run instructions
-
-Create an environment matching `requirements.txt`, ensure `pdflatex` and `biber` are available, then run:
-
-```bash
-./run_all.sh --analysis-only
+```
+pip install -r requirements.txt
+python -m pytest -q tests
+python run_experiments.py            # about eight hours on two CPU cores and 8 GB of memory; finished runs are skipped
+python analysis.py > results/summary.txt
+python make_paper_assets.py
 ```
 
-This rebuilds statistics, all publication figures, tables, the paper, and the verification report from the retained completed runs without overwriting the expensive experiment matrix.
+A single block or corpus can be selected, for example `python run_experiments.py --corpora UNSW-NB15 --blocks refs,main --seeds 2026`. Runs are deterministic: repeating a configuration returns the recorded figures (checked with Python 3.13, PyTorch 2.16, NumPy 2.5 and SciPy 1.18). The client processes are started with `fork`, so the federation runs on Linux and macOS.
 
-To re-execute the complete learning study:
+## Data
 
-```bash
-./run_all.sh --full
-```
+- UNSW-NB15: Moustafa and Slay (2015), official training and test partitions, https://research.unsw.edu.au/projects/unsw-nb15-dataset
+- NF-BoT-IoT and NF-ToN-IoT: twelve-field NetFlow versions released by the University of Queensland (Sarhan et al., 2021), https://staff.itee.uq.edu.au/marius/NIDS_datasets/ . The files here are subsets: three per-attack files of each corpus were concatenated, duplicate records dropped, at most 60,000 records kept by family quota, and the result divided three to one at random within family (`prepare_data.py`). Their class proportions differ from the full corpora and several attack classes are absent.
 
-The same actions are exposed in `MIRAGE_FL_run_all.ipynb`. The full path is CPU intensive because it contains 900 completed federated endpoints plus the timing study.
+The files in `data/` keep the protocol number, bytes and packets in each direction, the duration, the binary label and the attack family. The corpora remain subject to the terms of their publishers; the MIT licence in this repository covers the code.
 
-## Directory map
+## Seeds
 
-- `src/prepare_data.py` - deterministic conversion of retained source CSVs
-- `src/mirage_fl.py` - model, timing transformation, adaptive poisoner, baselines, CMSA, PCAP timestamp utilities
-- `src/run_batch.py` - domain-wise experiment execution
-- `src/run_experiments.py` - single-process-matrix launcher definition
-- `src/analyze_results.py` - statistics and PDF figures
-- `src/make_paper_tables.py` - LaTeX tables generated from frozen result CSVs
-- `src/validate_packet_timing.py` - PCAP timestamp-dilation format test
-- `src/run_runtime.py` - CPU microbenchmark
-- `results/raw/` - per-run retained measurements
-- `results/tables/` - derived numerical summaries
-- `results/figures/` - PDF-only publication figures
-- `paper/mirage_fl.tex` - two-column manuscript
-- `paper/references.bib` - bibliography
-- `paper/novelty_audit.md` - dated parent-model and novelty boundary
-- `PACKAGE_VERIFICATION.json` - generated consistency checks
-
-## Interpretation boundary
-
-The packet transformation is executable in the narrow sense that the timestamp rewriter changes PCAP record times without changing packet bytes. The supplied native learning corpora are flow CSVs, so the study does not claim that every evaluated flow row was regenerated from an original native PCAP after transformation. That remains a limitation and is stated in the paper.
+Seeds 2026 to 2035 are the reported runs. The records named `PanelOnlySharedScaler` are panel-only detectors standardised with the federation's constants; the article reports `PanelOnly`, which uses constants from the panel itself. Seeds 1001 to 1003 were used to fix the number of rounds and the fine-tuning schedule and do not enter any reported figure.

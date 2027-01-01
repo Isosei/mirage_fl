@@ -1,5 +1,0 @@
-domain,rows,train_rows,test_rows,malicious_fraction,families,median_duration_ms,median_total_bytes,median_total_packets
-UNSW-NB15,257673,175341,82332,0.6390774353541117,10,4.285,832.0,8.0
-NF-BoT-IoT,60000,45000,15000,0.9484666666666667,4,4273861.0,1632.0,9.0
-NF-ToN-IoT,55702,41776,13926,0.19352985530142544,5,316.0,1132.0,8.0
-Mirai-Flow,50228,40893,9335,0.060822648721828465,4,0.0,0.0,0.0

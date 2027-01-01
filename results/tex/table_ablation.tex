@@ -1,0 +1,11 @@
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{20\% compromised} & \multicolumn{2}{c}{40\% compromised} \\
+Rule & Accuracy & Attacker weight & Accuracy & Attacker weight \\
+\midrule
+Minimax (cap 0.09, shrinkage 0.85) & 0.764 $\pm$ 0.045 & 0.047 & 0.636 $\pm$ 0.138 & 0.087 \\
+Minimax without shrinkage & 0.760 $\pm$ 0.029 & 0.026 & 0.728 $\pm$ 0.030 & 0.052 \\
+Minimax without cap or shrinkage & 0.772 $\pm$ 0.032 & 0.002 & 0.780 $\pm$ 0.025 & 0.003 \\
+ScoreAvg & 0.774 $\pm$ 0.007 & 0.001 & 0.771 $\pm$ 0.015 & 0.001 \\
+\bottomrule
+\end{tabular}
