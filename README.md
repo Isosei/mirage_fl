@@ -1,6 +1,6 @@
-# Panel-scored aggregation for federated intrusion detection under poisoning
+# Panel-Scored Aggregation for Poisoning-Resilient Federated Intrusion Detection: A Multi-Dataset Evaluation
 
-Code and run records for the article "Does a labelled server panel help? An evaluation of panel-scored aggregation for federated intrusion detection under poisoning".
+Code and run records for the article "Panel-Scored Aggregation for Poisoning-Resilient Federated Intrusion Detection: A Multi-Dataset Evaluation".
 
 One server process and twenty client processes exchange model updates over TCP. Every client reads only its own shard, compromised clients compute their attacks from records they hold, and the server is never told how many clients are compromised. Ten aggregation rules are compared with a detector trained on the server panel alone and with a centrally pooled detector.
 
